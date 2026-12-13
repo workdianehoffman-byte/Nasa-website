@@ -1,0 +1,1303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASA - Explore The Universe</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    color: #111;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    width: 100%;
+    height: 121px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 42px;
+    position: relative;
+    color: white;
+}
+
+.left-menu {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.explore {
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.arrow {
+    width: 23px;
+    height: 23px;
+    border: 1.5px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+}
+
+.search input {
+    width: 294px;
+    height: 48px;
+    background: transparent;
+    border: 1px solid #666;
+    padding: 0 13px;
+    color: white;
+    font-size: 20px;
+    outline: none;
+}
+
+.search input::placeholder {
+    color: #888;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo img {
+    width: 85px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.right-menu {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.right-menu a {
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.live {
+    border: 1px solid #dc3838;
+    padding: 3px 6px;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+/* ================= HERO BANNER ================= */
+
+.hero {
+    width: 100%;
+    min-height: 724px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0,0,0,0.78),
+            rgba(255, 253, 253, 0.2)
+        ),
+        url("Rocket Engine Hangar Inspection.png");
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 30px;
+}
+
+.content {
+    max-width: 920px;
+    margin-top: 105px;
+}
+
+.content h1 {
+    font-size: 108px;
+    line-height: 1.02;
+    font-weight: 750;
+    margin-bottom: 27px;
+    color: white;
+}
+
+.content p {
+    font-size: 24px;
+    line-height: 1.62;
+    margin-bottom: 24px;
+    max-width: 900px;
+    color: white;
+}
+
+.content button {
+    background: #d93632;
+    color: white;
+    border: none;
+    padding: 15px 29px;
+    font-size: 30px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.content button:hover {
+    background: #a92120;
+}
+
+/* ================= COMMON SECTIONS ================= */
+
+.section {
+    padding: 55px 4%;
+    background: white;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.section-heading a {
+    color: #111;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.red-dot {
+    color: #e63732;
+}
+
+img {
+    display: block;
+}
+
+/* ================= FEATURED NEWS ================= */
+
+.news-section {
+    background: #fff;
+    color: #111;
+    padding: 45px 4%;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+}
+
+.news-card {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    background: #111;
+    color: white;
+}
+
+.news-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.news-card:hover img {
+    transform: scale(1.06);
+}
+
+.news-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+
+.news-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 15px;
+    z-index: 2;
+}
+
+.news-text h3 {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.news-text p {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.small-news {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+}
+
+.small-news .news-card {
+    height: 149px;
+}
+
+.small-news .news-text h3 {
+    font-size: 16px;
+}
+
+/* NEWS SMALL ROW */
+
+.news-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.mini-news {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mini-news img {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mini-news h4 {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* ================= COSMOS BANNER ================= */
+
+.cosmos {
+    min-height: 570px;
+    background:
+        linear-gradient(to right, rgba(0,0,0,.88), rgba(0,0,0,.12)),
+        url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: flex-end;
+    padding: 55px 4%;
+    color: white;
+}
+
+.cosmos-content {
+    max-width: 550px;
+}
+
+.cosmos h2 {
+    font-size: 40px;
+    margin-bottom: 22px;
+}
+
+.cosmos p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.cosmos a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ================= WELCOME TO UNIVERSE ================= */
+
+.universe-section {
+    background: #17171c;
+    color: white;
+    padding: 45px 4%;
+}
+
+.universe-section .section-heading a {
+    color: white;
+}
+
+.universe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.universe-card {
+    height: 310px;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+.universe-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.universe-card:hover img {
+    transform: scale(1.08);
+}
+
+.universe-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+.universe-card h3 {
+    position: absolute;
+    bottom: 20px;
+    left: 18px;
+    z-index: 2;
+    font-size: 21px;
+}
+
+/* ================= IMAGE OF THE DAY ================= */
+
+.image-day {
+    background: white;
+    padding: 55px 4%;
+}
+
+.image-day-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.image-day-text h2 {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.image-day-text h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.image-day-text p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.image-day-text a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.image-day-photo {
+    position: relative;
+}
+
+.image-day-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.image-day-photo span {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    color: white;
+    font-size: 13px;
+}
+
+/* ================= MORE NASA IMAGES ================= */
+
+.more-images {
+    background: white;
+    padding: 10px 4% 60px;
+}
+
+.more-images h2 {
+    font-size: 32px;
+    margin-bottom: 28px;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr 1fr;
+    gap: 10px;
+    height: 230px;
+}
+
+.image-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= NEWSLETTER ================= */
+
+.newsletter {
+    min-height: 400px;
+    background: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 60px 4%;
+}
+
+.newsletter-content {
+    max-width: 500px;
+}
+
+.newsletter h2 {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.newsletter p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+.newsletter a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ================= DRAGONFLY ================= */
+
+.dragonfly {
+    padding: 55px 4%;
+    background: #f5f5f5;
+}
+
+.dragonfly-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.dragonfly-text h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.dragonfly-text p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.dragonfly-text a {
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dragonfly-image img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+}
+
+/* ================= MORE TOPICS ================= */
+
+.topics {
+    padding: 55px 4%;
+    background: white;
+}
+
+.topics h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.topic-card {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background: #222;
+    color: white;
+}
+
+.topic-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.topic-card:hover img {
+    transform: scale(1.08);
+}
+
+.topic-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+.topic-card h3 {
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 10px;
+    font-size: 21px;
+    z-index: 2;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: #050505;
+    color: white;
+    padding: 55px 4% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-logo img {
+    width: 65px;
+    margin-bottom: 20px;
+}
+
+.footer h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.footer p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 13px;
+}
+
+.footer li a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 13px;
+}
+
+.footer li a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 45px;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom a {
+    color: #aaa;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 1100px) {
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .left-menu, .right-menu {
+        gap: 20px;
+    }
+
+    .right-menu a {
+        font-size: 17px;
+    }
+
+    .search input {
+        width: 180px;
+    }
+
+    .content h1 {
+        font-size: 75px;
+    }
+
+    .content {
+        max-width: 750px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    .small-news {
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .news-grid > .news-card:nth-child(3) {
+        display: none;
+    }
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        height: auto;
+        min-height: 100px;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .logo {
+        position: static;
+        transform: none;
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .logo img {
+        height: 60px;
+    }
+
+    .left-menu, .right-menu {
+        gap: 12px;
+    }
+
+    .explore {
+        font-size: 16px;
+    }
+
+    .search input {
+        width: 120px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .right-menu {
+        flex-wrap: wrap;
+    }
+
+    .right-menu a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 20px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .content {
+        margin-top: 30px;
+    }
+
+    .content h1 {
+        font-size: 55px;
+    }
+
+    .content p {
+        font-size: 17px;
+    }
+
+    .content button {
+        font-size: 17px;
+        padding: 13px 17px;
+    }
+
+    .section-heading h2,
+    .topics h2,
+    .more-images h2 {
+        font-size: 25px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card {
+        height: 240px;
+    }
+
+    .small-news {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 150px;
+    }
+
+    .small-news .news-card {
+        height: 150px;
+    }
+
+    .news-bottom {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cosmos {
+        min-height: 470px;
+        padding: 30px 20px;
+    }
+
+    .cosmos h2 {
+        font-size: 30px;
+    }
+
+    .universe-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .universe-card {
+        height: 210px;
+    }
+
+    .universe-card h3 {
+        font-size: 16px;
+    }
+
+    .image-day-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .image-day-photo img {
+        height: 250px;
+    }
+
+    .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        height: auto;
+    }
+
+    .image-gallery img {
+        height: 150px;
+    }
+
+    .newsletter {
+        min-height: 350px;
+    }
+
+    .newsletter h2 {
+        font-size: 36px;
+    }
+
+    .dragonfly-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dragonfly-image img {
+        height: 230px;
+    }
+
+    .topics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topic-card {
+        height: 210px;
+    }
+
+    .topic-card h3 {
+        font-size: 16px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-logo {
+        grid-column: 1 / -1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="left-menu">
+        <div class="explore">
+            Explore
+            <span class="arrow">⌄</span>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Search">
+        </div>
+    </div>
+
+    <div class="logo">
+        <img src="nasa-logo.png" alt="NASA Logo">
+    </div>
+
+    <nav class="right-menu">
+        <a href="#">News & Events <span>⌄</span></a>
+        <a href="#">Multimedia <span>⌄</span></a>
+        <a href="#">NASA+ <span class="live">LIVE</span></a>
+    </nav>
+
+</header>
+
+<!-- HERO BANNER -->
+
+<section class="hero">
+    <div class="content">
+
+        <h1>
+            Working for<br>
+            America
+        </h1>
+
+        <p>
+            NASA’s work generated more than $73.7 billion in economic
+            output and supported an estimated 271,315 jobs nationwide
+            in fiscal year 2025. Despite receiving less than one-half
+            of 1% of the federal budget, NASA activities supported an
+            estimated $8.8 billion in federal, state, and local tax
+            revenue across the country.
+        </p>
+
+        <button>
+            Read NASA's Economic Impact Report
+        </button>
+
+    </div>
+</section>
+
+<!-- FEATURED NEWS -->
+
+<section class="news-section">
+
+    <div class="section-heading">
+        <h2>Featured News</h2>
+        <a href="#">Recently Published <span class="red-dot">●</span></a>
+    </div>
+
+    <div class="news-grid">
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1100&q=85" alt="Space">
+            <div class="news-text">
+                <p>SPACE EXPLORATION</p>
+                <h3>NASA's Voyager 1 Sending Data to Earth Again</h3>
+            </div>
+        </div>
+
+        <div class="small-news">
+
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85" alt="Earth">
+                <div class="news-text">
+                    <h3>Music and Stem Cell Studies on Station</h3>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=85" alt="Earth from space">
+                <div class="news-text">
+                    <h3>NASA Research Continues Around the World</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=85" alt="Galaxy">
+            <div class="news-text">
+                <p>NASA DISCOVERY</p>
+                <h3>Exploring New Discoveries Across the Universe</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="news-bottom">
+
+        <div class="mini-news">
+            <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=200&q=80" alt="Space">
+            <h4>NASA Space Telescope Captures New Cosmic Views</h4>
+        </div>
+
+        <div class="mini-news">
+            <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=200&q=80" alt="Rocket">
+            <h4>Exploring the Future of Space Missions</h4>
+        </div>
+
+        <div class="mini-news">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=200&q=80" alt="Earth">
+            <h4>Earth Science and Satellite Research</h4>
+        </div>
+
+        <div class="mini-news">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=200&q=80" alt="Earth">
+            <h4>New Discoveries in Space Technology</h4>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NEW VIEWS OF THE COSMOS -->
+
+<section class="cosmos">
+
+    <div class="cosmos-content">
+
+        <h2>New Views of the Cosmos</h2>
+
+        <p>
+            NASA continues to explore the universe and reveal
+            extraordinary views of distant galaxies, stars,
+            planets and other fascinating objects in space.
+            Discover the mysteries of our amazing universe.
+        </p>
+
+        <a href="#">Explore Roman's First Images <span class="red-dot">●</span></a>
+
+    </div>
+
+</section>
+
+<!-- WELCOME TO THE UNIVERSE -->
+
+<section class="universe-section">
+
+    <div class="section-heading">
+        <h2>Welcome to the Universe</h2>
+        <a href="#">Discover More <span class="red-dot">●</span></a>
+    </div>
+
+    <div class="universe-grid">
+
+        <div class="universe-card">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=85" alt="Dark Matter">
+            <h3>Dark Matter <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="universe-card">
+            <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=700&q=85" alt="Exoplanets">
+            <h3>Exoplanets <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="universe-card">
+            <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=700&q=85" alt="Black Holes">
+            <h3>Black Holes <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="universe-card">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=85" alt="Eyes">
+            <h3>Eyes <span class="red-dot">●</span></h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMAGE OF THE DAY -->
+
+<section class="image-day">
+
+    <div class="image-day-grid">
+
+        <div class="image-day-text">
+
+            <h2>Image Of The Day</h2>
+
+            <h3>Close Black Hole Pair Confirmed by Chandra</h3>
+
+            <p>
+                Astronomers have found evidence of a remarkable
+                pair of supermassive black holes. NASA's space
+                observatories continue to help scientists explore
+                the deepest mysteries of the universe.
+            </p>
+
+            <a href="#">Browse Image Archive <span class="red-dot">●</span></a>
+
+        </div>
+
+        <div class="image-day-photo">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=90" alt="Black hole in space">
+            <span>Image Credit: NASA</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MORE NASA IMAGES -->
+
+<section class="more-images">
+
+    <h2>More NASA Images</h2>
+
+    <div class="image-gallery">
+
+        <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=700&q=85" alt="Nebula">
+
+        <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=500&q=85" alt="Galaxy">
+
+        <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=500&q=85" alt="Planet">
+
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=85" alt="Cosmos">
+
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=500&q=85" alt="Earth">
+
+    </div>
+
+</section>
+
+<!-- EXPLORE THE UNIVERSE FROM YOUR INBOX -->
+
+<section class="newsletter">
+
+    <div class="newsletter-content">
+
+        <h2>
+            Explore the<br>
+            Universe from<br>
+            Your Inbox
+        </h2>
+
+        <p>
+            Stay up to date on the latest news from NASA.
+            Get information about exciting discoveries,
+            space missions and amazing images delivered
+            straight to your inbox.
+        </p>
+
+        <a href="#">Sign Up <span class="red-dot">●</span></a>
+
+    </div>
+
+</section>
+
+<!-- SOAR WITH DRAGONFLY -->
+
+<section class="dragonfly">
+
+    <div class="dragonfly-grid">
+
+        <div class="dragonfly-text">
+
+            <p>SEND YOUR NAME</p>
+
+            <h2>Soar with Dragonfly</h2>
+
+            <p>
+                A NASA mission is preparing to explore Saturn's
+                largest moon, Titan. Join the mission and become
+                part of an extraordinary journey through the
+                outer solar system.
+            </p>
+
+            <a href="#">Join the Mission <span class="red-dot">●</span></a>
+
+        </div>
+
+        <div class="dragonfly-image">
+            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85" alt="Titan-like landscape">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MORE TOPICS FROM NASA -->
+
+<section class="topics">
+
+    <h2>More Topics from NASA</h2>
+
+    <div class="topics-grid">
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=700&q=85" alt="NASA Missions">
+            <h3>Overview of NASA's Missions <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85" alt="Humans in Space">
+            <h3>Humans In Space <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=85" alt="Earth">
+            <h3>Earth <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=85" alt="Solar System">
+            <h3>Our Solar System <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=700&q=85" alt="Universe">
+            <h3>Universe <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=700&q=85" alt="Science">
+            <h3>Science Missions <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=700&q=85" alt="Aeronautics">
+            <h3>Aeronautics <span class="red-dot">●</span></h3>
+        </div>
+
+        <div class="topic-card">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85" alt="Technology">
+            <h3>Technology <span class="red-dot">●</span></h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-logo">
+
+            <img src="nasa-logo.png" alt="NASA Logo">
+
+            <h3>National Aeronautics and Space Administration</h3>
+
+            <p>
+                NASA explores the unknown in air and space,
+                innovates for the benefit of humanity, and
+                inspires the world through discovery.
+            </p>
+
+            <br>
+
+            <a href="https://www.nasa.gov/about/" style="color:white;text-decoration:none;font-size:13px;">
+                About NASA →
+            </a>
+
+        </div>
+
+        <div>
+            <h3>Home</h3>
+            <ul>
+                <li><a href="#">Missions</a></li>
+                <li><a href="#">Humans in Space</a></li>
+                <li><a href="#">Earth</a></li>
+                <li><a href="#">The Solar System</a></li>
+                <li><a href="#">The Universe</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="#">Science</a></li>
+                <li><a href="#">Aeronautics</a></li>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Learning Resources</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>More NASA</h3>
+            <ul>
+                <li><a href="#">About NASA</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact NASA</a></li>
+                <li><a href="#">Newsletters</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Follow NASA</h3>
+            <ul>
+                <li><a href="https://www.instagram.com/nasa/">Instagram</a></li>
+                <li><a href="https://www.facebook.com/NASA/">Facebook</a></li>
+                <li><a href="https://www.youtube.com/@NASA">YouTube</a></li>
+                <li><a href="https://x.com/NASA">X / Twitter</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <a href="#">Sitemap</a>
+        <a href="#">For Media</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">FOIA</a>
+        <a href="#">No FEAR Act</a>
+        <a href="#">Contact NASA</a>
+        <a href="#">Accessibility</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
